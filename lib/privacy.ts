@@ -11,7 +11,7 @@ export const PRIVACY = {
   abn: "ABN 96 486 553 530",
   contactEmail: "hello@novatedscout.com.au",
   /** Where the quote-request database (PocketBase) runs, e.g. "in Australia" or "in the United States". */
-  hostingLocation: "[hosting location, e.g. in Australia]",
+  hostingLocation: "in Australia",
   /** How long quote requests are kept. Nothing deletes them automatically yet, so this is done by hand. */
   leadRetention: "2 years",
   /** Whose laws govern the terms: the state the operator is based in, e.g. "Queensland". */
