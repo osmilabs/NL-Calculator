@@ -1,0 +1,44 @@
+# Fly.io config for the Next.js site. Secrets (PocketBase admin login) go in `fly secrets`, never here.
+app = "novatedscout"
+primary_region = "syd"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Baked into the build: statically rendered pages read these at build time. Not secret.
+# Fill in the Umami values from Umami Cloud, then redeploy. Leave blank to keep analytics/ads off.
+[build.args]
+  SITE_URL = "https://novatedscout.com.au"
+  UMAMI_SCRIPT_URL = "https://cloud.umami.is/script.js"
+  UMAMI_WEBSITE_ID = "0851ad20-a6f8-456b-b19a-8291818f0e45"
+  UMAMI_DOMAINS = "novatedscout.com.au"
+  NEXT_PUBLIC_ADSENSE_CLIENT = ""
+  NEXT_PUBLIC_ADSENSE_SLOT_RAIL = ""
+  NEXT_PUBLIC_ADSENSE_SLOT_FOOTER = ""
+  NEXT_PUBLIC_ADSENSE_SLOT_MOBILE = ""
+
+# Runtime copies for pages rendered per request (e.g. the calculator). Keep in step with [build.args].
+[env]
+  SITE_URL = "https://novatedscout.com.au"
+  UMAMI_SCRIPT_URL = "https://cloud.umami.is/script.js"
+  UMAMI_WEBSITE_ID = "0851ad20-a6f8-456b-b19a-8291818f0e45"
+  UMAMI_DOMAINS = "novatedscout.com.au"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # One always-on machine: no cold starts, and fits inside the free $5/month.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
