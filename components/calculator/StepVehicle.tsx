@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { VehicleSilhouette } from "@/components/calculator/VehicleSilhouette";
 import { Slider } from "@/components/ui/Slider";
 import { amount } from "@/lib/format";
 import type { CalculatorInput, VehicleType } from "@/lib/types";
@@ -69,10 +70,7 @@ export function StepVehicle({ vehicleId, input, onSelectVehicle, update, onNext 
               }}
             >
               <span className="vehicle-shot" aria-hidden>
-                <span
-                  className="vehicle-dot"
-                  style={{ background: vehicle.accent, boxShadow: `0 0 0 4px ${vehicle.accent}22` }}
-                />
+                <VehicleSilhouette body={vehicle.body} color={vehicle.accent} />
               </span>
               <span className="vehicle-info">
                 <span className="vehicle-name">

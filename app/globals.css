@@ -638,26 +638,19 @@ a:hover { color: var(--ink); }
 .vehicle-card.is-active .tag { background: var(--paper); }
 
 .vehicle-shot {
-  position: relative;
+  display: grid;
+  place-items: center;
   width: 88px;
   height: 60px;
   flex-shrink: 0;
   border-radius: 10px;
-  background-color: var(--paper-2);
-  background-image: repeating-linear-gradient(45deg, rgba(14,59,55,0.05) 0 6px, rgba(14,59,55,0.02) 6px 12px);
+  background: var(--paper);
 }
-.vehicle-card.is-active .vehicle-shot {
-  background-color: rgba(255,255,255,0.65);
-  background-image: repeating-linear-gradient(45deg, rgba(14,59,55,0.10) 0 6px, rgba(14,59,55,0.03) 6px 12px);
-}
-.vehicle-dot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  transform: translate(-50%, -50%);
+.vehicle-card.is-active .vehicle-shot { background: rgba(255,255,255,0.65); }
+.vehicle-silhouette {
+  display: block;
+  width: 80px;
+  height: auto;
 }
 .vehicle-info { flex: 1; min-width: 0; }
 .vehicle-name {
