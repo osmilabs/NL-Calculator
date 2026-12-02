@@ -13,6 +13,7 @@ export function SiteFooter() {
           <Link href="/novated-lease-without-phone-number">No phone number needed</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
         </nav>
         <p className="text-sm">
           Estimates only, not financial advice. We don&apos;t sell or arrange leases. We only collect your details if you

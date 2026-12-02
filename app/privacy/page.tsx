@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ADSENSE_CLIENT } from "@/lib/ads";
 import { PRIVACY } from "@/lib/privacy";
 
 export const metadata: Metadata = {
@@ -23,6 +24,9 @@ const SECTIONS = [
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
 }
+
+/** Ads add Google's advertising cookies, so the policy only claims there are none while AdSense is off. */
+const ADS_ON = !!ADSENSE_CLIENT;
 
 export default function PrivacyPage() {
   const email = PRIVACY.contactEmail;
@@ -67,7 +71,14 @@ export default function PrivacyPage() {
               We only collect your contact details if you ask a provider for a quote, and we send them to that one
               provider only.
             </li>
-            <li>We don&apos;t sell your information, and we don&apos;t use advertising or tracking cookies.</li>
+            {ADS_ON ? (
+              <li>
+                We don&apos;t sell your information. We show ads from Google, which uses cookies to choose them, and
+                you can turn off personalised ads.
+              </li>
+            ) : (
+              <li>We don&apos;t sell your information, and we don&apos;t use advertising or tracking cookies.</li>
+            )}
           </ul>
         </section>
 
@@ -90,9 +101,9 @@ export default function PrivacyPage() {
             <li>your IP address and browser details, to help us prevent spam and misuse</li>
           </ul>
           <p>
-            <strong>Usage statistics.</strong> We use Umami, a privacy-focused analytics tool that we host ourselves,
-            to count page visits and actions such as opening a quote form. It doesn&apos;t use cookies and doesn&apos;t
-            identify you. Our hosting providers may also keep standard server logs, such as IP addresses and request
+            <strong>Usage statistics.</strong> We use Umami Cloud, a privacy-focused analytics service, to count page
+            visits and actions such as opening a quote form. It doesn&apos;t use cookies and doesn&apos;t identify
+            you. Our hosting providers may also keep standard server logs, such as IP addresses and request
             times, for security and troubleshooting.
           </p>
           <p>
@@ -122,9 +133,16 @@ export default function PrivacyPage() {
             That fee never affects the order of results.
           </p>
           <p>
-            <strong>Service providers.</strong> Businesses that host the site and store our data, under obligations
-            to keep it secure and use it only to provide their services to us.
+            <strong>Service providers.</strong> Businesses that host the site, store our data and count visits (Umami),
+            under obligations to keep it secure and use it only to provide their services to us.
           </p>
+          {ADS_ON ? (
+            <p>
+              <strong>Advertising.</strong> Google and its advertising partners collect information through cookies
+              when they show ads on this site. See{" "}
+              <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.
+            </p>
+          ) : null}
           <p>
             <strong>When required by law.</strong> For example, to respond to a valid request from a court or
             regulator.
@@ -135,10 +153,25 @@ export default function PrivacyPage() {
         <section className="prose guide-section" id="storage">
           <h2>Cookies and browser storage</h2>
           <p>
-            We don&apos;t set advertising or tracking cookies. The site uses your browser&apos;s session storage to
-            remember your calculator answers and similar preferences during your visit. This stays on your device and
-            is cleared when you close the tab.
+            {ADS_ON ? "We don't set tracking cookies ourselves. " : "We don't set advertising or tracking cookies. "}
+            The site uses your browser&apos;s session storage to remember your calculator answers and similar
+            preferences during your visit. This stays on your device and is cleared when you close the tab.
           </p>
+          {ADS_ON ? (
+            <>
+              <p>
+                <strong>Advertising cookies.</strong> We show ads through Google AdSense. Google and other third-party
+                vendors use cookies to serve ads based on your previous visits to this and other websites. Google&apos;s
+                advertising cookies let it and its partners show you ads based on those visits.
+              </p>
+              <p>
+                You can turn off personalised advertising in Google&apos;s{" "}
+                <a href="https://adssettings.google.com">Ad Settings</a>, or opt out of some third-party vendors&apos;
+                cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>. You&apos;ll still see ads,
+                but they won&apos;t be based on your browsing. You can also block or delete cookies in your browser.
+              </p>
+            </>
+          ) : null}
         </section>
 
         <section className="prose guide-section" id="security">
@@ -147,6 +180,10 @@ export default function PrivacyPage() {
             Quote requests are stored in a database hosted {PRIVACY.hostingLocation}. Access is limited to people who
             need it to run the service. When we send a request to a provider electronically, it goes over an encrypted
             connection and is signed so the provider can check it came from us.
+          </p>
+          <p>
+            Our usage statistics are stored by Umami in the European Union.
+            {ADS_ON ? " Google, which serves our ads, may process information overseas, including in the United States." : ""}
           </p>
           <p>
             We take reasonable steps to protect personal information from misuse, loss and unauthorised access. No

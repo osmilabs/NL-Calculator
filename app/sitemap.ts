@@ -15,6 +15,7 @@ const STATIC_PATHS = [
   "/novated-lease-without-phone-number",
   "/novated-lease-brisbane",
   "/privacy",
+  "/terms",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
