@@ -126,7 +126,9 @@ export function StepVehicle({ vehicleId, input, onSelectVehicle, update, onNext 
             </button>
           ))}
         </div>
-        <p className="text-sm mt-sm">Electric cars are exempt from fringe benefits tax, so they usually save more.</p>
+        <p className="text-sm mt-sm">
+          <strong>Electric cars are exempt from fringe benefits tax</strong>, so they usually save more.
+        </p>
       </div>
 
       <div className="bottom-bar">
