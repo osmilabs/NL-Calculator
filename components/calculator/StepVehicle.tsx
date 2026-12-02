@@ -103,8 +103,14 @@ export function StepVehicle({ vehicleId, input, onSelectVehicle, update, onNext 
           max={150000}
           step={500}
           onChange={(carPrice) => {
-            onSelectVehicle(null);
-            update({ carPrice });
+            // Leaving a preset for your own price starts on Electric, not the preset's type. Once it's a
+            // custom car, keep whatever type the user has picked.
+            if (vehicleId) {
+              onSelectVehicle(null);
+              update({ carPrice, vehicleType: "ev" });
+            } else {
+              update({ carPrice });
+            }
           }}
           marks={["$20k", "$85k", "$150k"]}
         />
