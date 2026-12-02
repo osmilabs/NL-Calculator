@@ -184,7 +184,7 @@ export function StepResults({
           <Slider
             label="Salary"
             value={input.salary}
-            min={45000}
+            min={30000}
             max={250000}
             step={1000}
             onChange={(salary) => update({ salary })}

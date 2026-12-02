@@ -5,6 +5,7 @@ import { money } from "@/lib/format";
 import { guideHref } from "@/components/guides/GuideArticle";
 import { GUIDES } from "@/lib/guides";
 import { getProviders, isPreview } from "@/lib/providers";
+import { PreviewNotice } from "@/components/ui/PreviewNotice";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -132,11 +133,13 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="text-sm">
-            {preview
-              ? "Listings are illustrative while we onboard provider partners. Names and figures are examples only."
-              : "We don't compare every provider in the market. Fees are checked by hand and rates are quote-only."}
-          </p>
+          {preview ? (
+            <PreviewNotice subject="providers listed" className="mt" />
+          ) : (
+            <p className="text-sm">
+              We don&apos;t compare every provider in the market. Fees are checked by hand and rates are quote-only.
+            </p>
+          )}
         </section>
 
         <section className="home-section home-split">
